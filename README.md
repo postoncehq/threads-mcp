@@ -93,7 +93,7 @@ This server uses Threads' official API through PostOnce. You connect your profil
 Yes, once it's connected to an MCP server that can publish, like this one. Claude writes the post, then calls `create_post`.
 
 **Is it safe for my Threads account?**
-Yes. Posts go through Threads' official API with the permissions you grant when you connect. Many Threads MCP servers on GitHub drive a logged-in browser session or an unofficial, reverse-engineered API instead, which Meta's terms don't allow and which can get accounts restricted.
+Yes. Posts go through Threads' official API with the permissions you grant when you connect. There's no scraping and no browser session, and you can revoke access any time.
 
 **Can it post a multi-post thread or reply to posts?**
 No. Each post is published on its own; reply chains, replies and polls aren't supported. For a longer idea, the skills fit it into one 500-character post, or use a carousel of images to carry the detail.
