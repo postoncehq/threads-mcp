@@ -38,7 +38,7 @@ Keep links to a minority of posts. Give the plan as a table: date and time, topi
 
 Write every post with the `threads-post-writer` rules: point first, conversational, under 500 characters (text over 500 is cut off), no hashtag strings. Show the character count for each.
 
-Multi-post threads (reply chains) can't be published through this server. If an idea needs several posts, schedule the lead post and give the user the follow-ups to add as replies in the app, or turn it into a carousel.
+If an idea needs several posts, schedule it as one thread: the lead post in `content` and the next parts in `comments`, in order. Or turn it into a carousel.
 
 ## Schedule
 

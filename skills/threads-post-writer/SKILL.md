@@ -36,10 +36,10 @@ Rules:
 
 ## Longer ideas
 
-This server can't publish a multi-post thread (a reply chain). If the idea won't fit in 500 characters:
+If the idea won't fit in 500 characters:
 - Cut it to the one sharpest point and publish that.
 - Or put the detail in images and publish a carousel (up to 10 images or videos) with a short post on top.
-- Or give the user the follow-up posts to add as replies themselves in the Threads app after the first one goes live.
+- Or, if the user wants a thread, publish it as one: the first post in `content` and the next parts in `comments`, in order (up to 25, each up to 500 characters). Every part has to make sense on its own.
 
 ## Media
 

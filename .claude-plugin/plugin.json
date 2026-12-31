@@ -1,6 +1,6 @@
 {
-  "name": "threads-mcp",
-  "version": "0.1.0",
+  "name": "postonce-threads",
+  "version": "0.1.1",
   "description": "Threads MCP server and skills: write, publish and schedule Threads posts with text, images, video and carousels through Threads' official API, via PostOnce.",
   "author": {
     "name": "PostOnce",
@@ -17,7 +17,7 @@
     "postonce"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "displayName": "Threads MCP",
+  "displayName": "PostOnce for Threads",
   "privacyPolicyUrl": "https://postonce.to/privacy-policy",
   "termsOfServiceUrl": "https://postonce.to/tos",
   "supportUrl": "https://postonce.to/contact",

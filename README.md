@@ -44,7 +44,19 @@ Full setup guide with examples: [postonce.to/mcp/threads](https://postonce.to/mc
 
 Images are JPEG or PNG up to 8 MB; videos are MP4 or MOV up to 1 GB. Text over 500 characters is cut off, so keep each post within the limit.
 
-Not supported: multi-post threads (reply chains), replies, polls, quote posts, topic tags, GIFs, analytics, reading or replying to comments, DMs, and editing or deleting posts that are already live. Each `create_post` publishes one standalone Threads post.
+Not supported: replying to other people's posts, polls, quote posts, topic tags, GIFs, analytics, reading or replying to comments, DMs, and editing or deleting posts that are already live. For a multi-post thread, `create_post` publishes the first post and then up to 25 more parts in `comments`, in order.
+
+## What the server's tools can do
+
+This plugin is made by [PostOnce](https://postonce.to?utm_source=github&utm_campaign=threads-mcp), not by Threads. The PostOnce MCP server it connects to (`https://postonce.to/mcp`) has tools that publish, change and delete things in your name. Your agent uses them only when you ask:
+
+- **Publish and schedule:** `create_post` publishes a post now, or at a time you set, on the social accounts you choose. It can also publish the next parts of a thread under that post. `publish_post` publishes an already scheduled post right away.
+- **Change or cancel:** `update_post` changes a scheduled post before it goes out. `cancel_post` cancels a scheduled post, and any follow-up comments that haven't gone out yet.
+- **Save drafts and upload media:** `create_draft` saves a draft without publishing it, and `update_draft` edits, archives or restores it. `create_upload_url` creates a link for uploading a photo or video; uploaded files get a public URL so the platforms can fetch them.
+- **Automate:** `create_workflow` sets up automatic crossposting, so new posts on one account are published to the others without asking each time. `update_workflow` changes, pauses or restarts it. `delete_workflow` deletes it, along with any posts it had queued.
+- **Change access:** `connect_account` gives you a link to connect a social account, which you approve in your own browser. `delete_account` disconnects a social account from PostOnce and clears its saved sign-in. Posts already published stay on the platform.
+
+The other tools only read: accounts, brands, posts, drafts, media, workflows and analytics. The server can't send direct messages, make payments, or edit or delete posts that are already live on a platform.
 
 ## Setup (about a minute)
 
@@ -96,7 +108,7 @@ Yes, once it's connected to an MCP server that can publish, like this one. Claud
 Yes. Posts go through Threads' official API with the permissions you grant when you connect. There's no scraping and no browser session, and you can revoke access any time.
 
 **Can it post a multi-post thread or reply to posts?**
-No. Each post is published on its own; reply chains, replies and polls aren't supported. For a longer idea, the skills fit it into one 500-character post, or use a carousel of images to carry the detail.
+It can publish your own multi-post thread: the first post plus up to 25 more parts, each up to 500 characters. It can't reply to other people's posts or make polls.
 
 **Do I need a Threads developer app or API approval?**
 No. PostOnce holds the Threads API access; you just connect your profile.
@@ -106,7 +118,7 @@ The skills and this repo are free and MIT-licensed. Publishing runs through a Po
 
 ## Data and privacy
 
-- The posts, captions and media you ask your agent to publish are sent to PostOnce and on to the platforms you choose. Nothing is published without a request from you.
+- The posts, captions and media you ask your agent to publish are sent to PostOnce and on to the platforms you choose. Nothing is published unless you ask for it, or you set up a workflow that crossposts automatically.
 - Media files you upload go straight to PostOnce's file storage through a short-lived signed upload link, then publish from there. Uploaded media is publicly reachable so the platforms can fetch it.
 - PostOnce stores your posts, media and connected account names so it can schedule them and show your publishing history. You can disconnect accounts and revoke access at any time in [PostOnce preferences](https://postonce.to/dashboard/preferences?utm_source=github&utm_campaign=threads-mcp).
 - The skills themselves run in your agent and send nothing anywhere else.

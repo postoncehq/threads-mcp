@@ -19,7 +19,7 @@ Get the source post and where it came from. Ask whether the user wants the Threa
 | Source | Usually needs |
 | --- | --- |
 | X (Twitter) post | Little. Drop X-only habits: @handles that don't exist on Threads, "RT", hashtag strings. Loosen the tone slightly; add a reply prompt if it fits. |
-| X thread | Can't be published as a Threads reply chain here. Pull the single strongest point into one post, or carry the steps on carousel images. |
+| X thread | Pull the single strongest point into one post, or carry the steps on carousel images. To keep it as a thread, put the first post in `content` and the next parts in `comments`, each up to 500 characters. |
 | LinkedIn post | Cut hard. Keep the one idea and the stance; drop the setup lines, the "Here's what I learned" framing, the bullet lists and the hashtags. 3,000 characters becomes 500 at most. |
 | Instagram caption | Drop "link in bio" and the hashtag block. If the post relied on the image, reuse the image, or write a line that works without it. |
 | Facebook post | Tighten, drop page-voice phrasing, keep the human part. |
